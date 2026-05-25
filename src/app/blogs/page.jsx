@@ -1,5 +1,12 @@
 import Link from "next/link";
 
+import { Roboto } from "next/font/google";
+
+const roboto = Roboto({
+  weight: "400",
+  subsets: ["latin"],
+});
+
 const BlogsPage = () => {
   const blogs = [
     {
@@ -48,12 +55,12 @@ const BlogsPage = () => {
     },
   ];
   return (
-    <div className="container mx-auto">
+    <div className={`container mx-auto ${roboto.className}`}>
       <h2 className="text-4xl font-bold my-4">Blogs</h2>
       {blogs.map((blog) => (
         <div key={blog.id}>
           <h3 className="text-3xl font-bold my-2">{blog.title}</h3>
-          <Link href="/" className="btn">
+          <Link href={`/blogs/${blog.id}`} className="btn">
             Show Details
           </Link>
         </div>
